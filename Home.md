@@ -26,9 +26,27 @@ public class MyClass {
 You can use any DI framework of your choice.
 
 ## Contributing
+I using this project in [Keep Track of My Games](http://keeptrackofmygames.com/) but will only actively add features I actually use. So, I'm opening this up to everyone to play with and extend.
+
 If you pull down the project and try to run the tests you will get an error about a file not being found. In order to keep API keys private, my `gitignore` will ignore any file with the extension "private".
 
 To get the tests working, [sign up for a GiantBomb API key](http://api.giantbomb.com/) and add a new file in the `Tests/Support` folder (physically, not in Visual Studio) called `api_token.private` and simply paste your API key into it.
+
+### Workflow
+**Required reading:** I use [the workflow explained by ReinH](http://reinh.com/blog/2009/03/02/a-git-workflow-for-agile-teams.html).
+
+It's fairly straightforward:
+1. Create a new issue with your feature or bug (in your fork unless you're a collaborator on this)
+2. Create a new branch locally `git checkout -b issue#-small-description`
+ - Branch should be the issue # first, then a description
+ - If a bug, `bug-issue#-description`
+3. Make your changes and commits, pull from me often!
+4. Rebase against GitHub, `git rebase -i origin/master`
+5. Squash any commits together
+6. Commit with a descriptive title, `[Closes #1] Add genre resource` or `[Fixes #2] BUGFIX: Fix games date parsing`
+7. Merge with your master and push to your fork, send me a pull request!
+
+Everything is explained in the article above.
 
 ### Architecture
 The API uses a simple architecture where every resource (plural includes both List and Single resources) has its own `partial` class file (i.e. `Games.cs`, `Platforms.cs`). The base code is in `Core.cs`.
