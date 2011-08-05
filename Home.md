@@ -4,6 +4,9 @@ You can see examples in the tests project but the API is simple to use:
 ```c#
 var giantBomb = new GiantBombRestClient("your token");
 
+var game = giantBomb.GetGame(id);
+```
+
 ## Contributing
 If you pull down the project and try to run the tests you will get an error about a file not being found. In order to keep API keys private, my `gitignore` will ignore any file with the extension "private".
 
