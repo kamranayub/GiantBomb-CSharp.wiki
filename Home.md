@@ -7,6 +7,24 @@ var giantBomb = new GiantBombRestClient("your token");
 var game = giantBomb.GetGame(id);
 ```
 
+You can unit test by programming against the interface and injecting the dependency:
+
+```c#
+public class MyClass {
+    public MyClass() {
+        GiantBomb = new GiantBombRestClient(apiKey);
+    }
+
+    public MyClass(IGiantBombRestClient giantBomb) {
+        GiantBomb = giantBomb;
+    }
+
+    protected IGiantBombRestClient GiantBomb { get; private set; }
+}
+```
+
+You can use any DI framework of your choice.
+
 ## Contributing
 If you pull down the project and try to run the tests you will get an error about a file not being found. In order to keep API keys private, my `gitignore` will ignore any file with the extension "private".
 
