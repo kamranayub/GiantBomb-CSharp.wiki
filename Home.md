@@ -25,6 +25,30 @@ public class MyClass {
 
 You can use any DI framework of your choice.
 
+## Filtering
+
+The new API v2 supports filtering on list resources. With GBC#, you can add filtering like this:
+
+```cs
+var filters = new Dictionary<string, object>() {
+  {"id", 556}
+};
+
+return gbClient.GetReleases(filter: filters);
+```
+
+The API also supports multiple values for certain fields, like ID, separated by `|` (pipes):
+
+```cs
+var ids = new string[] { 667.ToString(), 332.ToString() };
+
+var filters = new Dictionary<string, object>() {
+  {"id", String.Join("|", ids)}
+};
+
+return gbClient.GetReleases(filter: filters);
+```
+
 ## Contributing
 I using this project in [Keep Track of My Games](http://keeptrackofmygames.com/) but will only actively add features I actually use. So, I'm opening this up to everyone to play with and extend.
 
